@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorite Hero - Mahatma Gandhi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            
+            color: #494747;
+            line-height: 1.6;
+            padding: 20px;
+           
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+             background-image: url(./money.jpg);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+         h2 {
+            color: #e00000;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h1{
+             color: #000000;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .hero-image {
+            height: 340px;
+            width: 480px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .about {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .quote-btn {
+            border: none;
+            border-radius: 8px;
+            height: 60px;
+            width: 100%;
+            max-width: 700px;
+            background-color: #1abc9c;
+            color: white;
+            font-size: 20px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .quote-btn:hover {
+            background-color: #16a085;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 24px;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        
+        /* New styles for the three boxes */
+        .boxes-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        
+        .box {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            
+        }
+        
+        .box:hover {
+            transform: translateY(5px);
+            background-color: #16a085;
+        }
+        
+        .box h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px solid #1abc9c;
+            padding-bottom: 10px;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .about {
+                padding: 20px;
+            }
+            
+            .quote-btn {
+                font-size: 18px;
+                height: 50px;
+            }
+            
+            .boxes-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media screen and (min-width: 1441px) {
+            .about {
+                font-size: 22px;
+                padding: 40px;
+            }
+            
+            h1 {
+                font-size: 42px;
+            }
+            
+            h2 {
+                font-size: 36px;
+            }
+            
+            .box {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-container">
+            <h1>My Favorite Hero</h1>
+            <img src="./gandi.jpg" alt="Mahatma Gandhi" class="hero-image">
+            
+        </div>
+        
+        
+        <h2>About Him</h2>
+        <div class="about">
+            <p>Mohandas Karamchand Gandhi (1869-1948), popularly known as Mahatma Gandhi, was the preeminent leader of the Indian independence movement against British colonial rule. Employing nonviolent civil disobedience, Gandhi led India to independence and inspired movements for civil rights and freedom across the world.</p>
+            
+            <p>After studying law in London, Gandhi first employed nonviolent resistance while working in South Africa to fight for the civil rights of the Indian community there. Upon his return to India in 1915, he organized farmers and urban laborers to protest against excessive land-tax and discrimination. Assuming leadership of the Indian National Congress in 1921, Gandhi led nationwide campaigns for easing poverty, expanding women's rights, building religious and ethnic amity, ending untouchability, and achieving self-rule.</p>
+            
+            <p>Gandhi's birthday, October 2nd, is commemorated worldwide as the International Day of Nonviolence. He is honored in India as the Father of the Nation.</p>
+        </div>
+        
+        <!-- Three boxes section -->
+        <h2>Related Topics</h2>
+        <div class="boxes-container">
+            <!-- Box 1: About Kandy -->
+            <div class="box">
+                <h3>Kandy, Sri Lanka</h3>
+                <p>Kandy is a major city in Sri Lanka located in the Central Province. It was the last capital of the ancient kings' era of Sri Lanka. The city lies in the midst of hills in the Kandy plateau, which crosses an area of tropical plantations, mainly tea.</p>
+                <p>Kandy is home to the Temple of the Sacred Tooth Relic (Sri Dalada Maligawa), one of the most sacred places of worship in the Buddhist world. The city is a UNESCO World Heritage Site and is famous for its annual Esala Perahera festival, which features traditional dancers, drummers, and decorated elephants.</p>
+            </div>
+            
+            <!-- Box 2: Book by Gandhi -->
+            <div class="box">
+                <h3>The Story of My Experiments with Truth</h3>
+                <p>This is the autobiography of Mahatma Gandhi, covering his life from early childhood through to 1921. It was written in weekly installments and published in his journal Navjivan from 1925 to 1929.</p>
+                <p>In this book, Gandhi recounts his childhood, his early marriage, his studies in England, his experiences in South Africa, and his development of the concept of Satyagraha (nonviolent resistance). The book provides deep insights into Gandhi's philosophy and his personal struggles to live according to his principles of truth and nonviolence.</p>
+            </div>
+            
+            <!-- Box 3: Liberation of Kandy -->
+            <div class="box">
+                <h3>The Struggle for Liberation of Kandy</h3>
+                <p>The Kandyan Kingdom was the last independent monarchy of Sri Lanka before falling under British rule in 1815. The kingdom resisted European colonial powers for over 300 years before finally succumbing to the British.</p>
+                <p>The liberation struggle against British rule in Kandy was marked by the Uva Rebellion (1817-1818) led by Keppetipola Disawe and other Kandyan chiefs. Although brutally suppressed, this rebellion became a symbol of Sri Lankan resistance to colonial rule. The independence movement in Sri Lanka drew inspiration from Gandhi's nonviolent methods in India's struggle for freedom.</p>
+            </div>
+        </div>
+        
+        <div class="btn-container">
+            <button class="quote-btn" onclick="showQuote()">Show Inspiring Quote</button>
+        </div>
+    </div>
+    
+    <!-- Modal Dialog -->
+    <div id="quoteModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>Gandhi's Wisdom</h3>
+            <p class="quote">"The best way to find yourself is to lose yourself in the service of others."</p>
+            <p>- Mahatma Gandhi</p>
+        </div>
+    </div>
+    
+    <script>
+        function showQuote() {
+            const modal = document.getElementById('quoteModal');
+            modal.style.display = 'flex';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('quoteModal');
+            modal.style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('quoteModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        document.addEventListener('keydown', function(event) {
+            const modal = document.getElementById('quoteModal');
+            if (event.key === 'Escape' && modal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+    </script>  
+</body>
+</html>
